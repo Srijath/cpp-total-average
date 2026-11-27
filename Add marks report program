@@ -1,0 +1,52 @@
+#include <iostream>
+#include <limits>
+#include <vector>
+
+double calculateTotal(const std::vector<double>& marks) {
+    double total = 0;
+    for (double mark : marks) {
+        total += mark;
+    }
+    return total;
+}
+
+double calculateAverage(const std::vector<double>& marks) {
+    return calculateTotal(marks) / marks.size();
+}
+
+double findHighest(const std::vector<double>& marks) {
+    double highest = marks[0];
+    for (double mark : marks) {
+        if (mark > highest) {
+            highest = mark;
+        }
+    }
+    return highest;
+}
+
+double findLowest(const std::vector<double>& marks) {
+    double lowest = marks[0];
+    for (double mark : marks) {
+        if (mark < lowest) {
+            lowest = mark;
+        }
+    }
+    return lowest;
+}
+
+char calculateLetterGrade(double average) {
+    if (average >= 90) return 'A';
+    if (average >= 80) return 'B';
+    if (average >= 70) return 'C';
+    if (average >= 60) return 'D';
+    return 'F';
+}
+
+int main() {
+    int subjectCount;
+    std::cout << "How many subjects? ";
+    while (!(std::cin >> subjectCount) || subjectCount <= 0) {
+        std::cout << "Enter a whole number greater than 0: ";
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    }
